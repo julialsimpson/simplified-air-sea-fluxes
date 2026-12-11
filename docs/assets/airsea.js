@@ -22,7 +22,7 @@ function bulk(W, tseaK, dT, RH, z) {
   return { cd, ch, tau: RHO * cd * W * W, qsen: RHO * CP * ch * W * dT, qlat: RHO * LV * ch * W * dq /* C_E = C_H when z_t = z_q */, dq };
 }
 
-async function load(name) { const r = await fetch(`data/${name}`); return r.json(); }
+async function load(name) { const r = await fetch(new URL(`../data/${name}`, import.meta.url)); return r.json(); }
 
 /* ---------- 1. instrument heights ---------- */
 async function heights() {

@@ -52,7 +52,9 @@ Sections for findings and limitations are marked `[PLACEHOLDER]` until the prepr
 
 ### Linking from the personal site
 
-With Pages turned on for this repository (Settings → Pages → Deploy from branch → `main` / `docs`), the page is at `https://julialsimpson.github.io/simplified-air-sea-fluxes/`. Each figure section has an anchor (`#problem`, `#height`, `#sklar`, `#pipeline`, `#shortcut`) for deep links, and the page can be embedded:
+The same figures are embedded directly on https://julialsimpson.github.io/research/air-sea-fluxes.html (copies of `docs/assets/*.js` and `docs/data/*.json` live in the website repository under `assets/interactive/`; copy changes across when the figures change). The JavaScript finds its data relative to its own location, so it works in both places unchanged.
+
+To also serve this repository's standalone page, turn on Pages for this repository (Settings → Pages → Deploy from branch → `main` / `docs`); it is then at `https://julialsimpson.github.io/simplified-air-sea-fluxes/`. Each figure section has an anchor (`#problem`, `#height`, `#sklar`, `#pipeline`, `#shortcut`) for deep links, and the page can be embedded:
 
 ```html
 <iframe src="https://julialsimpson.github.io/simplified-air-sea-fluxes/#sklar" width="100%" height="900" loading="lazy" title="Synthetic pretraining explainer"></iframe>
