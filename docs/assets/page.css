@@ -1,0 +1,68 @@
+/*
+  page.css — styles for the interactive project page served from docs/ by GitHub Pages.
+  Created 2026-12-11. Tokens copied from julialsimpson.github.io/assets/site.css so the
+  page reads as part of the personal site. Chart colors (copula #1E73A8, independence /
+  accent #C8553D, third series #8E5BB0) were validated for color-vision deficiency against
+  the paper background (#FAF3EA); text never uses a series color.
+*/
+:root {
+  --paper: #FAF3EA; --cream: #F2DEC7; --olive: #6B6D43; --moss: #ABA66F; --sage: #99B4AA;
+  --ink: #3A3C22; --olive-text: #5A5C36; --sage-deep: #4E6E63; --moss-tint: #DCD8B4;
+  --rule: rgba(107, 109, 67, 0.28); --grid: #E6DCCB;
+  --s1: #1E73A8; --s2: #C8553D; --s3: #8E5BB0;
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Jost', 'Avenir Next', 'Segoe UI', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); font-size: 1.0625rem; line-height: 1.7; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+a { color: var(--sage-deep); text-underline-offset: 0.2em; }
+.topbar { background: var(--olive); color: var(--paper); padding: 0.7rem 1.25rem; font-size: 0.9rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.topbar a { color: var(--paper); }
+header.hero { background: var(--moss-tint); padding: 3rem 1.25rem 2.25rem; }
+.wrap { max-width: 1000px; margin: 0 auto; }
+h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.12; color: var(--ink); }
+h2 { font-family: var(--serif); font-weight: 600; font-size: 1.9rem; line-height: 1.2; color: var(--olive); margin-bottom: 0.4rem; }
+h3 { font-size: 1rem; font-weight: 500; letter-spacing: 0.02em; }
+.lede { max-width: 68ch; margin-top: 0.9rem; font-size: 1.12rem; }
+.badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.2rem; }
+.badge { border: 1px solid var(--olive); border-radius: 999px; padding: 0.15rem 0.8rem; font-size: 0.85rem; color: var(--ink); text-decoration: none; background: var(--paper); }
+.badge.pending { border-style: dashed; color: var(--olive-text); }
+.notice { margin-top: 1.2rem; font-size: 0.9rem; color: var(--olive-text); max-width: 75ch; }
+section { padding: 2.5rem 1.25rem; border-top: 1px solid var(--rule); }
+section p { max-width: 70ch; margin-bottom: 0.8rem; }
+.figure { background: #FFFBF5; border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; margin-top: 1rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-bottom: 0.75rem; font-size: 0.92rem; }
+.controls label { display: flex; align-items: center; gap: 0.5rem; }
+.controls input[type=range] { width: 150px; accent-color: var(--olive); }
+.controls output { min-width: 4.5ch; font-variant-numeric: tabular-nums; }
+.seg { display: inline-flex; border: 1px solid var(--olive); border-radius: 8px; overflow: hidden; }
+.seg button { font: inherit; font-size: 0.9rem; border: 0; background: var(--paper); color: var(--ink); padding: 0.3rem 0.85rem; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--olive); }
+.seg button[aria-pressed=true] { background: var(--olive); color: var(--paper); }
+select { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--olive); border-radius: 6px; background: var(--paper); color: var(--ink); }
+svg text { font-family: var(--sans); fill: var(--ink); }
+svg .axis line, svg .axis path { stroke: var(--grid); }
+svg .tick text { font-size: 11px; fill: var(--olive-text); }
+.caption { font-size: 0.88rem; color: var(--olive-text); margin-top: 0.6rem; max-width: 80ch; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin-top: 0.8rem; }
+.readout div { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 0.5rem 0.7rem; }
+.readout b { display: block; font-size: 1.25rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.readout span { font-size: 0.8rem; color: var(--olive-text); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 0.85rem; margin-top: 0.4rem; justify-content: center; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 0.35rem; vertical-align: -1px; }
+.tooltip { position: fixed; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 0.82rem; padding: 0.35rem 0.55rem; border-radius: 6px; opacity: 0; transition: opacity 0.1s; z-index: 10; max-width: 260px; line-height: 1.4; }
+.placeholder { border: 1.5px dashed var(--moss); border-radius: 10px; padding: 1rem 1.2rem; color: var(--olive-text); background: rgba(220, 216, 180, 0.25); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.5rem; margin-top: 1rem; }
+.steps button { font: inherit; font-size: 0.88rem; text-align: left; border: 1px solid var(--rule); background: var(--paper); border-radius: 8px; padding: 0.55rem 0.7rem; cursor: pointer; color: var(--ink); line-height: 1.35; }
+.steps button b { display: block; font-size: 0.75rem; color: var(--olive-text); font-weight: 500; }
+.steps button[aria-pressed=true] { background: var(--olive); color: var(--paper); border-color: var(--olive); }
+.steps button[aria-pressed=true] b { color: var(--moss-tint); }
+.step-detail { margin-top: 0.8rem; min-height: 4.5em; }
+table.small { border-collapse: collapse; font-size: 0.85rem; margin-top: 0.6rem; font-variant-numeric: tabular-nums; }
+table.small th, table.small td { border-bottom: 1px solid var(--grid); padding: 0.2rem 0.6rem; text-align: right; }
+table.small th:first-child, table.small td:first-child { text-align: left; }
+footer { padding: 2rem 1.25rem 3rem; border-top: 1px solid var(--rule); font-size: 0.88rem; color: var(--olive-text); }
+@media (max-width: 640px) { .controls input[type=range] { width: 110px; } section { padding: 2rem 1rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+svg text.halo { paint-order: stroke; stroke: #FFFBF5; stroke-width: 4px; stroke-linejoin: round; }
+.legend .ln { display: inline-block; width: 22px; height: 0; border-top: 2.5px solid; margin-right: 0.35rem; vertical-align: 3px; }

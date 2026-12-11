@@ -1,0 +1,143 @@
+{
+  "wind": [
+    {
+      "z_m": 14.0,
+      "rows": 87
+    },
+    {
+      "z_m": 14.2,
+      "rows": 130
+    },
+    {
+      "z_m": 16.5,
+      "rows": 278
+    },
+    {
+      "z_m": 16.6,
+      "rows": 692
+    },
+    {
+      "z_m": 16.9,
+      "rows": 322
+    },
+    {
+      "z_m": 17.4,
+      "rows": 138
+    },
+    {
+      "z_m": 17.7,
+      "rows": 4140
+    },
+    {
+      "z_m": 17.8,
+      "rows": 975
+    },
+    {
+      "z_m": 18.0,
+      "rows": 623
+    },
+    {
+      "z_m": 18.2,
+      "rows": 163
+    },
+    {
+      "z_m": 18.4,
+      "rows": 75
+    },
+    {
+      "z_m": 19.2,
+      "rows": 276
+    },
+    {
+      "z_m": 21.0,
+      "rows": 92
+    }
+  ],
+  "temperature": [
+    {
+      "z_m": 12.0,
+      "rows": 289
+    },
+    {
+      "z_m": 12.8,
+      "rows": 130
+    },
+    {
+      "z_m": 13.0,
+      "rows": 87
+    },
+    {
+      "z_m": 14.7,
+      "rows": 138
+    },
+    {
+      "z_m": 14.8,
+      "rows": 3000
+    },
+    {
+      "z_m": 15.0,
+      "rows": 36
+    },
+    {
+      "z_m": 15.2,
+      "rows": 14
+    },
+    {
+      "z_m": 15.3,
+      "rows": 692
+    },
+    {
+      "z_m": 15.5,
+      "rows": 991
+    },
+    {
+      "z_m": 15.6,
+      "rows": 975
+    },
+    {
+      "z_m": 15.7,
+      "rows": 75
+    },
+    {
+      "z_m": 16.0,
+      "rows": 57
+    },
+    {
+      "z_m": 16.5,
+      "rows": 149
+    },
+    {
+      "z_m": 17.0,
+      "rows": 530
+    },
+    {
+      "z_m": 18.0,
+      "rows": 460
+    },
+    {
+      "z_m": 19.2,
+      "rows": 276
+    },
+    {
+      "z_m": 19.5,
+      "rows": 92
+    }
+  ],
+  "note": "Ship instrument heights after QC (all years). Buoy heights are from the OOI and CLIMODE metadata quoted in the paper draft.",
+  "buoys": {
+    "OOI wind": [
+      4.85,
+      5.85
+    ],
+    "OOI temperature/humidity": [
+      4.25,
+      5.25
+    ],
+    "CLIMODE wind": [
+      3.95
+    ],
+    "CLIMODE temperature/humidity": [
+      3.05
+    ]
+  }
+}

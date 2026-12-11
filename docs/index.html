@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synthetic pretraining for air-sea flux models: a simplified example | Julia L. Simpson</title>
+  <meta name="description" content="Interactive explainer: training a small neural network on synthetic weather before real ocean measurements, and why the synthetic weather has to be realistic.">
+  <meta property="og:title" content="Synthetic pretraining for air-sea flux models">
+  <meta property="og:description" content="Interactive explainer and simplified example code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/page.css">
+</head>
+<body>
+<div class="topbar">
+  <a href="https://julialsimpson.github.io/">&larr; Julia L. Simpson</a>
+  <span><a href="https://julialsimpson.github.io/simplified-dynamic-line-rating/">Companion: dynamic line rating</a> &middot; <a href="https://github.com/julialsimpson/simplified-air-sea-fluxes">Code</a></span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Training a flux model on synthetic weather before real measurements</h1>
+    <p class="lede">The ocean and atmosphere trade heat, moisture, and momentum at a rate set largely by the wind. Climate models compute that exchange with formulas tuned to a few thousand hours of shipboard measurement, too little to train a machine-learning model directly. This page walks through one remedy: pretrain a small network on synthetic weather labeled by a bulk formula, then fine-tune it on observations.</p>
+    <div class="badges">
+      <a class="badge" href="https://github.com/julialsimpson/simplified-air-sea-fluxes">Code (simplified example)</a>
+      <span class="badge pending">Preprint: in preparation</span>
+      <span class="badge pending">Full reproduction code: at preprint</span>
+    </div>
+    <p class="notice">This is a simplified teaching version. It uses a neutral-stability bulk formula in place of COARE 3.6, and a toy dataset in place of the observational record. Results from the research version will be added when the preprint is posted.</p>
+  </div>
+</header>
+
+<main>
+<section id="problem"><div class="wrap">
+  <h2>Where the measurements are</h2>
+  <p>Direct (eddy-covariance) flux measurements come from a few dozen research cruises. Each ship carries its instruments at one height, so the record covers only a handful of heights between 12 and 21&nbsp;m. Ocean moorings measure much closer to the water. Synthetic pretraining data can cover the whole range.</p>
+  <div class="figure">
+    <svg id="heights" viewBox="0 0 760 250" role="img" aria-labelledby="heights-title heights-desc" style="width:100%;height:auto">
+      <title id="heights-title">Instrument heights in the ship record, on moorings, and in the synthetic data</title>
+      <desc id="heights-desc">Ship instruments cluster between 12 and 21 meters; moorings sit between 3 and 6 meters; synthetic data span 2 to 25 meters uniformly.</desc>
+    </svg>
+    <div class="legend"><span><i style="background:var(--s1)"></i>Wind sensor</span><span><i style="background:var(--s2)"></i>Temperature and humidity sensors</span><span><i style="background:var(--moss)"></i>Synthetic range</span></div>
+    <p class="caption">Dot area is proportional to the number of quality-controlled hours at that height (NOAA PSL ship flux synthesis, 7,991 hours). Hover for counts. Mooring heights are from the OOI and CLIMODE metadata.</p>
+  </div>
+</div></section>
+
+<section id="height"><div class="wrap">
+  <h2>Why measurement height is a physical input</h2>
+  <p>A bulk formula turns wind speed and air-sea differences into fluxes through transfer coefficients. Those coefficients depend on how high the instruments are: the same wind measured closer to the water implies a rougher, faster-cooling surface. Move the sliders to see the drag coefficient change with height.</p>
+  <div class="figure">
+    <div class="controls">
+      <label>Wind <input type="range" id="bw" min="1" max="20" step="0.5" value="8"><output id="bw-o"></output></label>
+      <label>Sea minus air temp. <input type="range" id="bdt" min="-3" max="6" step="0.1" value="1.4"><output id="bdt-o"></output></label>
+      <label>Rel. humidity <input type="range" id="brh" min="50" max="95" step="1" value="76"><output id="brh-o"></output></label>
+      <label>Sea temp. <input type="range" id="bts" min="2" max="31" step="0.5" value="24"><output id="bts-o"></output></label>
+      <label>Height <input type="range" id="bz" min="2" max="25" step="0.1" value="17.7"><output id="bz-o"></output></label>
+    </div>
+    <svg id="bulk" viewBox="0 0 760 300" role="img" aria-label="Drag coefficient against measurement height at the chosen wind speed" style="width:100%;height:auto"></svg>
+    <div class="readout" id="bulk-readout"></div>
+    <p class="caption">Neutral-stability bulk formula with Charnock roughness (<code>airsea_example/bulk.py</code>, mirrored here in JavaScript). COARE 3.6 adds stability, gustiness, and wave effects. Shaded bands: ship heights in the training record and mooring heights in the held-out record.</p>
+  </div>
+</div></section>
+
+<section id="sklar"><div class="wrap">
+  <h2>Same marginals, different dependence</h2>
+  <p>Two synthetic datasets are drawn from the same distribution for each driver. One composes them with a copula fitted to the ship record, so wind, temperature, and humidity occur together as they do at sea. The other draws each driver independently. The histograms on the edges are identical; the cloud is not. Humidity difference is computed from the other drivers, so it keeps some dependence even in the independent dataset.</p>
+  <div class="figure">
+    <div class="controls">
+      <span id="sk-arm"></span>
+      <label>x <select id="sk-x"></select></label>
+      <label>y <select id="sk-y"></select></label>
+    </div>
+    <svg id="sk" viewBox="0 0 760 470" role="img" aria-label="Scatter plot of two synthetic drivers with marginal histograms" style="width:100%;height:auto"></svg>
+    <div class="readout" id="sk-readout"></div>
+    <p class="caption">1,500 points from each 20,000-row synthetic dataset generated by <code>airsea_example/synthetic.py</code> (Student-<i>t</i> copula, &nu; = 4, fitted to 4,933 ship hours from 1996&ndash;2008). In the histograms, the filled bars are the dataset shown and the outline is the other one.</p>
+  </div>
+</div></section>
+
+<section id="pipeline"><div class="wrap">
+  <h2>The approach</h2>
+  <p>Click a step for what it does and where it lives in the example code.</p>
+  <div class="steps" id="steps"></div>
+  <div class="figure step-detail" id="step-detail" aria-live="polite"></div>
+</div></section>
+
+<section id="shortcut"><div class="wrap">
+  <h2>A shortcut fine-tuning can take</h2>
+  <p>Each ship campaign has its own instrument height and its own small instrument biases. A network that is free to change its first layer can learn to recognize the campaign from the height and fit its bias, which is not physics and does not carry over to moorings. One way to see this is to track how much of the first layer points at the height inputs. Freezing the first layer holds it fixed.</p>
+  <div class="figure">
+    <div class="controls"><span id="sc-arm"></span></div>
+    <svg id="sc" viewBox="0 0 760 300" role="img" aria-label="Share of first-layer sensitivity on height inputs through fine-tuning, toy data" style="width:100%;height:auto"></svg>
+    <div class="legend"><span><i style="background:var(--ink)"></i>First layer trainable (solid)</span><span><i style="background:var(--ink);opacity:.45"></i>First layer frozen (dashed)</span></div>
+    <p class="caption"><b>Toy data.</b> Output of <code>python -m airsea_example.demo</code>, in which campaign biases were built into the synthetic &ldquo;ship record&rdquo; on purpose. It shows the mechanism and the measurement, not a result about the ocean.</p>
+  </div>
+</div></section>
+
+<section id="findings"><div class="wrap">
+  <h2>What the research found</h2>
+  <div class="placeholder">[PLACEHOLDER] Three findings, one sentence each, with numbers from the paper's generated <code>numbers.tex</code>. To be filled once the five-seed replication is complete or the preprint is posted with its single-seed caveat.</div>
+  <h2 style="margin-top:2rem">What it does not show yet</h2>
+  <div class="placeholder">[PLACEHOLDER] Limitations and next steps (seed replication, leave-one-campaign-out, frozen-layer held-out scoring).</div>
+</div></section>
+
+<section id="resources"><div class="wrap">
+  <h2>Resources</h2>
+  <p><a href="https://github.com/julialsimpson/simplified-air-sea-fluxes">Simplified example code</a> (this page&rsquo;s source, runnable in a minute on a laptop) &middot; Preprint: in preparation &middot; Full reproduction repository: released with the preprint.</p>
+  <p>Data: NOAA Physical Sciences Laboratory hourly ship flux synthesis (only fitted summaries are stored in the example repository).</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">Julia L. Simpson &middot; Department of Earth and Environmental Engineering, Columbia University &middot; <a href="https://julialsimpson.github.io/">julialsimpson.github.io</a></div></footer>
+
+<script type="module" src="assets/airsea.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "source": "NOAA PSL hourly ship flux synthesis, QC'd; training years 1996-2008",
+  "n_rows_fit": 4933,
+  "n_rows_all_years": 7991,
+  "copula_family": "student_t",
+  "copula_nu": 4,
+  "drivers": [
+    "tsea",
+    "t_diff",
+    "RH",
+    "W"
+  ],
+  "units": {
+    "tsea": "K",
+    "t_diff": "K (tsea - tair)",
+    "RH": "fraction",
+    "W": "m/s"
+  },
+  "marginals": {
+    "tsea": {
+      "family": "truncnorm",
+      "mean": 296.9900838137036,
+      "sd": 5.452684275268321,
+      "lo": 275.376,
+      "hi": 304.532
+    },
+    "t_diff": {
+      "family": "truncnorm",
+      "mean": 1.3893853217109262,
+      "sd": 1.108025752361236,
+      "lo": -7.539714000000004,
+      "hi": 10.86099999999999
+    },
+    "RH": {
+      "family": "truncnorm",
+      "mean": 0.7587848154742334,
+      "sd": 0.0716836659441802,
+      "lo": 0.46832971,
+      "hi": 0.98343633
+    },
+    "W": {
+      "family": "truncnorm",
+      "mean": 6.28870556253801,
+      "sd": 2.567849152896156,
+      "lo": 0.562,
+      "hi": 20.751
+    }
+  },
+  "kendall_tau": [
+    [
+      1.0,
+      -0.0367,
+      0.2888,
+      -0.2804
+    ],
+    [
+      -0.0367,
+      1.0,
+      0.147,
+      -0.0606
+    ],
+    [
+      0.2888,
+      0.147,
+      1.0,
+      -0.1148
+    ],
+    [
+      -0.2804,
+      -0.0606,
+      -0.1148,
+      1.0
+    ]
+  ]
+}

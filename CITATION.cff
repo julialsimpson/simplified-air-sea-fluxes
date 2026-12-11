@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this example, please cite it as below. A paper citation will be added when the preprint is posted."
+title: "simplified-air-sea-fluxes: a simplified example of synthetic pretraining for air-sea flux parameterizations"
+type: software
+authors:
+  - family-names: Simpson
+    given-names: Julia L.
+    affiliation: "Department of Earth and Environmental Engineering, Columbia University"
+# DECISION: add co-authors to match the paper
+version: 0.1.0
+date-released: 2026-12-11
+repository-code: "https://github.com/julialsimpson/simplified-air-sea-fluxes"
+url: "https://julialsimpson.github.io/simplified-air-sea-fluxes/"
+license: MIT
